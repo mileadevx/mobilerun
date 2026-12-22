@@ -11,7 +11,7 @@ env:
 
 jobs:
   update_status:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
 
       - name: Fetch project & field metadata
