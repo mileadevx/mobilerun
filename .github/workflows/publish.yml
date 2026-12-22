@@ -5,7 +5,7 @@ jobs:
   version-check:
     name: Check version matches tag and compat shim
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
     - uses: actions/checkout@v4
     - name: Compare tag to root and compat versions, verify dependency pin
@@ -33,7 +33,7 @@ jobs:
     needs:
     - version-check
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
     - uses: actions/checkout@v4
       with:
@@ -65,7 +65,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs:
     - build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: testpypi
       url: https://test.pypi.org/p/mobilerun
@@ -90,7 +90,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs:
     - publish-to-testpypi
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     environment:
       name: pypi
       url: https://pypi.org/p/mobilerun
